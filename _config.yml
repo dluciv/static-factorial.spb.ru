@@ -1,5 +1,8 @@
 title: АНО «ФАКТОРИАЛ»
 description: Культурно-научные и образовательные проекты
+og_site_name: АНО «Факториал»
+og_locale: ru_RU
+og_image: /img/og-image.png
 baseurl: ""
 url: "https://factorial.spb.ru"
 markdown: kramdown
