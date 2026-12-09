@@ -566,6 +566,12 @@ section.section {
   grid-template-columns: repeat(2, minmax(0, 1fr));
 }
 
+.projects-layout--cards > .project-card:last-child:nth-child(odd) {
+  grid-column: 1 / -1;
+  justify-self: center;
+  width: min(100%, calc((100% - 24px) / 2));
+}
+
 .project-feature,
 .project-stack article {
   border: 1px solid rgba(255, 255, 255, 0.10);
@@ -1523,6 +1529,12 @@ section.section {
   .projects-layout--cards,
   .footer-grid {
     grid-template-columns: 1fr;
+  }
+
+  .projects-layout--cards > .project-card:last-child:nth-child(odd) {
+    grid-column: auto;
+    justify-self: stretch;
+    width: auto;
   }
 
   .project-stack--formats {
