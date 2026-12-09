@@ -3,7 +3,7 @@ type: card
 display_date: "27 июня 2026"
 location: Санкт-Петербург
 tags:
-  - Реабилитация
+  - Игрореабилитация
 gallery:
   - src: /img/2026-06-27-NII_Gorbachevoj-01/A7C00005.jpg
     alt: 'НИИ им. Р.М. Горбачевой'

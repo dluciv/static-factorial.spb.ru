@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="ru" data-theme="auto">
+<head>
+  <meta charset="UTF-8">
+  <meta name="color-scheme" content="light dark">
+  <script>
+    (function () {
+      try {
+        var t = localStorage.getItem('theme');
+        if (t !== 'light' && t !== 'dark' && t !== 'auto') t = 'auto';
+        document.documentElement.setAttribute('data-theme', t);
+      } catch (e) {}
+    })();
+  </script>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{{ page.title }} — АНО «ФАКТОРИАЛ» — культурно-научные и образовательные проекты</title>
+  <link rel="icon" href="/favicon.ico" type="image/x-icon">
+  <link rel="icon" href="/favicon.png" type="image/png">
+  <meta name="description" content="{{ page.card_text | default: page.title | strip_html | normalize_whitespace | escape }}">
+{% include opengraph.html %}
+  <link rel="stylesheet" href="/assets/css/style.css">
+  <link rel="alternate" type="application/atom+xml" title="АНО «ФАКТОРИАЛ» — События (Atom)" href="/atom.xml">
+  <link rel="alternate" type="application/rss+xml" title="АНО «ФАКТОРИАЛ» — События (RSS)" href="/rss.xml">
+{% include goatcounter.html %}
+</head>
+<body>
+{% include yandex-metrika.html %}
+
+
+{% include header.html %}
+
+<main id="top">
+  <div class="section news news--flat">
+    <div class="container">
+      <div class="post-nav">
+        <a href="/#projects" class="post-nav__link">← Ко всем проектам</a>
+      </div>
+
+      <article class="post">
+        <div class="post__meta">
+          {% if page.meta %}
+          <div class="news-date">{{ page.meta }}</div>
+          {% endif %}
+        </div>
+
+        <h1 class="post__title">{{ page.title }}</h1>
+
+        {% if page.gallery.size > 0 %}
+        <div class="post__gallery">
+          <div class="gallery" data-gallery tabindex="0">
+            <div class="gallery__viewport">
+              <div class="gallery__track">
+                {% for image in page.gallery %}
+                <div class="gallery__slide"><img src="{{ image.src }}" alt="{{ image.alt }}"></div>
+                {% endfor %}
+              </div>
+            </div>
+
+            <div class="gallery__caption">
+              <div class="gallery__caption-text">{{ page.gallery_caption | default: page.title }}</div>
+              <div class="gallery__count">1 / {{ page.gallery | size }}</div>
+            </div>
+
+            <div class="gallery__controls">
+              <div class="gallery__dots"></div>
+              <div class="gallery__arrows">
+                <button class="gallery__arrow gallery__prev" type="button" aria-label="Предыдущая фотография">‹</button>
+                <button class="gallery__arrow gallery__next" type="button" aria-label="Следующая фотография">›</button>
+              </div>
+            </div>
+          </div>
+        </div>
+        {% elsif page.card_image %}
+        <div class="post__gallery">
+          <div class="project-hero-media">
+            <img src="{{ page.card_image }}" alt="{{ page.card_image_alt | default: page.title }}">
+          </div>
+        </div>
+        {% endif %}
+
+        <div class="post__content news-content">
+          {{ content }}
+        </div>
+      </article>
+
+      {% if page.news_tag %}
+      {% assign related_news = site.posts | where_exp: "p", "p.tags contains page.news_tag" %}
+      {% if related_news.size > 0 %}
+      <section class="project-related" aria-labelledby="project-related-title">
+        <div class="section-head">
+          <div class="section-head__left">
+            <div class="section-kicker">Новости по теме</div>
+            <h2 id="project-related-title" class="section-title">Связанные новости</h2>
+          </div>
+          <a href="/news/?tag={{ page.news_tag | url_encode }}" class="section-link">Все новости по теме</a>
+        </div>
+
+        <div class="news-list">
+          {% for post in related_news %}
+            {% if post.type == "card" %}
+              {% include news-card.html post=post %}
+            {% endif %}
+          {% endfor %}
+        </div>
+
+        <div class="news-notes">
+          {% for post in related_news %}
+            {% if post.type == "note" %}
+              {% include news-note.html post=post %}
+            {% endif %}
+          {% endfor %}
+        </div>
+      </section>
+      {% endif %}
+      {% endif %}
+
+      <div class="post-nav">
+        <a href="/#projects" class="post-nav__link">← Ко всем проектам</a>
+      </div>
+    </div>
+  </div>
+</main>
+
+{% include footer.html %}
+
+<script src="/assets/js/theme.js"></script>
+<script src="/assets/js/gallery.js"></script>
+</body>
+</html>

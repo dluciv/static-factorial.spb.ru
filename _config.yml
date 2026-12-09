@@ -10,6 +10,11 @@ excerpt_separator: "<!--more-->"
 
 news_count: 5
 
+collections:
+  projects:
+    output: true
+    permalink: /projects/:slug/
+
 defaults:
   - scope:
       path: ""
@@ -17,3 +22,9 @@ defaults:
     values:
       layout: post
       permalink: /news/:slug/
+  - scope:
+      path: ""
+      type: projects
+    values:
+      layout: project
+      permalink: /projects/:slug/
