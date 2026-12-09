@@ -311,18 +311,18 @@ img {
   align-items: end;
 }
 
-.eyebrow {
+.hero__eyebrow {
+  margin: 0 0 18px;
   display: inline-flex;
   align-items: center;
   gap: 12px;
   color: var(--muted);
-  font-size: 12px;
+  font-size: 13px;
   text-transform: uppercase;
   letter-spacing: 0.18em;
-  margin-bottom: 24px;
 }
 
-.eyebrow::before {
+.hero__eyebrow::before {
   content: "";
   display: inline-block;
   width: 34px;
@@ -330,13 +330,12 @@ img {
   background: var(--line-strong);
 }
 
-.hero h1 {
+.hero__title {
   margin: 0;
   font-size: clamp(42px, 7vw, 84px);
   line-height: 0.95;
   font-weight: 700;
   letter-spacing: -0.06em;
-  max-width: 10.5ch;
 }
 
 .hero__lead {
@@ -1449,7 +1448,7 @@ section.section {
     padding: 78px 0;
   }
 
-  .hero h1 {
+  .hero__title {
     font-size: clamp(38px, 11vw, 64px);
   }
 
